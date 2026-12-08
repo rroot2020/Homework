@@ -2,14 +2,19 @@
 class RndSeq:
 
     def __init__(self, x0, n):
+
         self.x0 = x0
+        
         self.n = n
+        
         self.count = 0
 
     def __iter__(self):
+        
         return self
 
     def __next__(self):
+        
         if self.n >= 0 and self.count == self.n:
             raise StopIteration
 
