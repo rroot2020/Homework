@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Search Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "sports_rain.html" %}
+    <h1>Search Comments</h1>
+
+    {% include "search_form.html" %}
+
+    <h2>Search Results</h2>
+    {% if not has_search %}
+        <p>Enter an author, word, or hashtag to search comments.</p>
+    {% elif comments %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Author</th>
+                    <th>Date &amp; Time</th>
+                    <th>Comment</th>
+                    <th>Hashtags</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in comments %}
+                    <tr>
+                        <td>{{ item.author }}</td>
+                        <td>{{ item.date_time }}</td>
+                        <td>{{ item.comment }}</td>
+                        <td>{{ item.hashtags }}</td>
+                        <td>{% if item.is_sample %}Sample preview{% else %}Saved comment{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No comments matched your search.</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('comment_board') }}">Back to comment board</a></p>
+
+    <footer>
+        <p>Application by {{ submitter_name }}</p>
+    </footer>
+</body>
+</html>

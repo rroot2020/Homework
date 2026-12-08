@@ -1,0 +1,21 @@
+<form method="GET" action="{{ url_for('search_page') }}">
+    <label for="author">Comment author:</label>
+    <input
+        id="author"
+        type="text"
+        name="author"
+        value="{{ author_query|default('') }}"
+        placeholder="Author name"
+    >
+
+    <label for="items">Search words or hashtags:</label>
+    <input
+        id="items"
+        type="search"
+        name="items"
+        value="{{ search_items_text|default('') }}"
+        placeholder="basketball #NBA"
+    >
+
+    <button type="submit">Search</button>
+</form>

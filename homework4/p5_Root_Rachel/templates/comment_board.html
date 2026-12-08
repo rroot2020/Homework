@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "sports_rain.html" %}
+    <h1 class="board-title">
+        Comment Board
+        <span class="header-sports" aria-hidden="true">
+            <span>🏀</span>
+            <span>🏈</span>
+            <span>⚾</span>
+        </span>
+    </h1>
+
+    <form method="POST" action="{{ url_for('comment_board') }}">
+        <label for="name">Name:</label>
+        <input
+            id="name"
+            type="text"
+            name="name"
+            value="{{ name }}"
+            required
+        >
+
+        <label for="comment">Comment:</label>
+        <input
+            id="comment"
+            type="text"
+            name="comment"
+            placeholder="Example: I like basketball #NBA #Heat"
+            required
+        >
+
+        <label for="hashtags">Additional Hashtags:</label>
+        <input
+            id="hashtags"
+            type="text"
+            name="hashtags"
+            placeholder="#NBA #Heat"
+        >
+
+        <button type="submit">Post Comment</button>
+    </form>
+
+    <h2>Comments</h2>
+
+    {% if comments %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Author</th>
+                    <th>Date &amp; Time</th>
+                    <th>Comment</th>
+                    <th>Hashtags</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in comments %}
+                    <tr>
+                        <td>{{ item.author }}</td>
+                        <td>{{ item.date_time }}</td>
+                        <td>{{ item.comment }}</td>
+                        <td>{{ item.hashtags }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No comments yet.</p>
+    {% endif %}
+
+    <section>
+        <h2>Search the Comment Board</h2>
+        {% include "search_form.html" %}
+    </section>
+
+    <section>
+        <h2>Recent Posts Preview</h2>
+        <p>These are sample posts for preview only; they are not saved comments.</p>
+        <ul>
+            {% for post in recent_posts %}
+                <li>
+                    <strong>{{ post.author }}</strong>
+                    <small>{{ post.date_time }}</small>
+                    <p>{{ post.comment }}</p>
+                    <p>{{ post.hashtags }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <footer>
+        <p>Application by {{ submitter_name }}</p>
+    </footer>
+</body>
+</html>
